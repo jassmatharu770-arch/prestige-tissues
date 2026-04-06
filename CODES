@@ -1,0 +1,729 @@
+import React, { useState } from 'react';
+import { 
+  Leaf, 
+  Feather, 
+  Layers, 
+  Ruler, 
+  Box, 
+  Building2, 
+  Phone, 
+  Mail, 
+  Globe, 
+  Instagram, 
+  Facebook,
+  CheckCircle2,
+  Droplets,
+  Recycle
+} from 'lucide-react';
+
+// --- EDITABLE CATALOGUE DATA ---
+// Add your 50+ products here. The grid and filters will update automatically.
+const productsData = [
+  {
+    id: 1,
+    name: "Prestige Select Extra Soft Tissue",
+    category: "Paper Napkins",
+    image: "https://i.pinimg.com/originals/c6/89/8a/c6898acf556760be1d8bde6fa91dbfe2.jpg",
+    description: "Prestige Select Tissue combines softness and purity in a bright white finish for a clean, gentle experience. With attractive and premium packaging, it enhances the look of any setting, making it suitable for offices, clinics, hotels, and daily use.",
+    ply: "2 Ply",
+    sheets: "10 (50 Pulls Each)",
+    size: "33 x 33 cm",
+    material: "Virgin Pulp",
+    softness: "High",
+    packaging: "",
+    features: ["Printed Tissue Napkins", "10 (50 Pulls Each)", "100% Hygienic", "Extra Soft", "Skin Friendly"],
+    usage: ["Home", "Office", "Clinic", "Hotel"],
+    sku: "PT-SEL-100-1P",
+    tag: "Premium"
+  },
+  {
+    id: 2,
+    name: "Prestige Ultima Napkin Tissue",
+    category: "Paper Napkins",
+    image: "https://i.pinimg.com/originals/54/5e/9d/545e9dda6be42387bfdb181049a278f6.jpg",
+    ply: "1 Ply",
+    sheets: "100 Pulls",
+    size: "28 x 28 cm",
+    material: "Virgin Pulp",
+    softness: "Medium",
+    packaging: "",
+    features: ["100 Pulls", "Soft and hygienic", "Perfect for daily use"],
+    usage: ["Home", "Office", "Restaurant"],
+    sku: "PT-ULT-100-1P",
+    tag: "Best Seller"
+  },
+  {
+    id: 3,
+    name: "Prestige Prime Extra Soft Tissue (Purple)",
+    category: "Paper Napkins",
+    image: "https://i.pinimg.com/originals/66/3e/af/663eaf9338d32942c943c9343ec6da67.jpg",
+    ply: "2 Ply",
+    sheets: "50 Pulls",
+    size: "30 x 30 cm",
+    material: "Virgin Pulp",
+    softness: "High",
+    packaging: "",
+    features: ["50 Pulls", "100% Hygienic", "Extra Soft Tissue"],
+    usage: ["Home", "Office", "Hotel"],
+    sku: "PT-PRM-50-2P-P",
+    tag: null
+  },
+  {
+    id: 4,
+    name: "Prestige Prime Extra Soft Tissue (Blue)",
+    category: "Paper Napkins",
+    image: "https://i.pinimg.com/originals/ad/2c/59/ad2c59be928297cf22659893500fb0cf.jpg",
+    ply: "2 Ply",
+    sheets: "50 Pulls",
+    size: "30 x 30 cm",
+    material: "Virgin Pulp",
+    softness: "High",
+    packaging: "",
+    features: ["50 Pulls", "100% Hygienic", "Extra Soft Tissue"],
+    usage: ["Home", "Office", "Hotel"],
+    sku: "PT-PRM-50-2P-B",
+    tag: null
+  },
+  {
+    id: 5,
+    name: "Prestige Ultra Extra Soft Tissue",
+    category: "Paper Napkins",
+    image: "https://i.pinimg.com/originals/65/94/1a/65941a62ac7cec44435db72488f3e222.jpg",
+    ply: "2 Ply",
+    sheets: "50 Pulls",
+    size: "33 x 33 cm",
+    material: "Virgin Fibre",
+    softness: "Super Soft",
+    packaging: "Pack",
+    features: ["Skin Friendly", "Strong Absorbent", "Allergy Free", "Feather Soft"],
+    usage: ["Home", "Hotel", "Events"],
+    sku: "PT-ULTRA-50-2P",
+    tag: "Premium"
+  },
+  {
+    id: 6,
+    name: "Prestige Tender Skin Friendly Tissue",
+    category: "Paper Napkins",
+    image: "https://i.pinimg.com/originals/27/9f/ee/279feee11e7a37411a51be75508f7835.jpg",
+    ply: "3 Ply",
+    sheets: "Premium Pack",
+    size: "33 x 33 cm",
+    material: "Virgin Pulp",
+    softness: "Super Soft",
+    packaging: "Pack",
+    features: ["Hygienic & Absorbent", "Skin Friendly", "Feather Soft"],
+    usage: ["Home", "Kids", "Car"],
+    sku: "PT-TEND-3P",
+    tag: "New"
+  },
+  {
+    id: 7,
+    name: "Prestige Ultra Kitchen Shine (Green)",
+    category: "Kitchen Rolls",
+    image: "https://i.pinimg.com/originals/f5/eb/1f/f5eb1fe704a1a2454aadfac997732ae0.jpg",
+    ply: "4 Ply",
+    sheets: "Standard",
+    size: "Standard",
+    material: "Virgin Pulp",
+    softness: "High",
+    packaging: "1 Pack",
+    features: ["100% Hygienic", "Highly Absorbent", "Strong & Thick"],
+    usage: ["Kitchen", "Home", "Restaurant"],
+    sku: "PT-KS-4P-GRN",
+    tag: "Combo"
+  },
+  {
+    id: 8,
+    name: "Prestige Ultra Kitchen Shine (Pink)",
+    category: "Kitchen Rolls",
+    image: "https://i.pinimg.com/originals/3d/35/b1/3d35b19bfc882db80ef058dae34733c5.jpg",
+    ply: "4 Ply",
+    sheets: "Standard",
+    size: "Standard",
+    material: "Virgin Pulp",
+    softness: "High",
+    packaging: "1 Pack",
+    features: ["100% Hygienic", "Highly Absorbent", "Strong & Thick"],
+    usage: ["Kitchen", "Home", "Restaurant"],
+    sku: "PT-KS-4P-PNK",
+    tag: "Combo"
+  },
+  {
+    id: 9,
+    name: "Prestige Ultra Reusable Kitchen Rolls",
+    category: "Kitchen Rolls",
+    image: "https://i.pinimg.com/originals/0b/a1/23/0ba123d7a40a7ac9afa501a0c4608b2a.jpg",
+    ply: "Heavy Duty",
+    sheets: "Standard",
+    size: "Standard",
+    material: "Non-Woven Fabric",
+    softness: "Medium",
+    packaging: "Pack of 1 Rolls",
+    features: ["Washable & Reusable", "Keeps away harmful germs", "Multi-surface cleaning"],
+    usage: ["Kitchen", "Home"],
+    sku: "PT-UW-2R-MIX",
+    tag: "Reusable"
+  },
+  {
+    id: 10,
+    name: "Prestige Ultra Reusable Kitchen Rolls (Blue)",
+    category: "Kitchen Rolls",
+    image: "https://i.pinimg.com/originals/5c/91/52/5c9152c871cc34076e39d846b9fb44e9.jpg",
+    ply: "Heavy Duty",
+    sheets: "Standard",
+    size: "Standard",
+    material: "Non-Woven Fabric",
+    softness: "Medium",
+    packaging: "Pack of 1 Rolls",
+    features: ["Washable & Reusable", "Keeps away harmful germs", "Multi-surface cleaning"],
+    usage: ["Kitchen", "Home"],
+    sku: "PT-UW-2R-BLU",
+    tag: "Reusable"
+  },
+  {
+    id: 11,
+    name: "Prestige Ultima Facial Tissue",
+    category: "Facial Tissues",
+    image: "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&q=80&w=600",
+    ply: "2 Ply",
+    sheets: "100 Pulls",
+    size: "20 X 20 CM",
+    material: "Virgin Pulp",
+    softness: "Ultra Soft",
+    packaging: "Box",
+    features: ["Ultra Soft", "100 x 2 Sheets", "Gentle on skin"],
+    usage: ["Home", "Office", "Car"],
+    sku: "PT-ULT-FT-100",
+    tag: "Popular"
+  },
+  {
+    id: 12,
+    name: "Prestige Gold Facial Tissue",
+    category: "Facial Tissues",
+    image: "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&q=80&w=600",
+    ply: "2 Ply",
+    sheets: "200 Pulls",
+    size: "20 X 20 CM",
+    material: "Virgin Pulp",
+    softness: "High",
+    packaging: "Premium Box",
+    features: ["Premium Quality Tissues", "Elegant Floral Design", "High Absorbency"],
+    usage: ["Home", "Hotel", "Lounge"],
+    sku: "PT-GLD-FT-200",
+    tag: "Premium"
+  },
+  {
+    id: 13,
+    name: "Prestige Prime Facial Tissue",
+    category: "Facial Tissues",
+    image: "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&q=80&w=600",
+    ply: "2 Ply",
+    sheets: "100 Pulls ",
+    size: "20 X 20 CM",
+    material: "Virgin Pulp",
+    softness: "Ultra Soft",
+    packaging: "Box",
+    features: ["Ultra Soft Facial Tissue", "200 Sheets", "Everyday Use"],
+    usage: ["Home", "Office", "Clinic"],
+    sku: "PT-PRM-FT-100",
+    tag: null
+  },
+  {
+    id: 14,
+    name: "Prestige Ultra Special Face Tissue",
+    category: "Facial Tissues",
+    image: "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&q=80&w=600",
+    ply: "2 Ply",
+    sheets: "100 Pulls ",
+    size: "20 X 20 CM",
+    material: "Virgin Pulp",
+    softness: "Ultra Soft",
+    packaging: "Designer Box",
+    features: ["Special Face Tissue", "100 x 2 Sheets", "Ultra Soft"],
+    usage: ["Home", "Office", "Car"],
+    sku: "PT-ULTRA-FT-100",
+    tag: null
+  },
+  {
+    id: 15,
+    name: "Prestige M-Fold Hand Towels",
+    category: "M-Fold / C-Fold",
+    image: "https://images.unsplash.com/photo-1584305573426-17b5f58c738e?auto=format&fit=crop&q=80&w=600",
+    ply: "1 Ply",
+    sheets: "150 Pulls",
+    size: "Standard",
+    material: "Virgin Pulp",
+    softness: "Medium",
+    packaging: "Clear Wrap",
+    features: ["High wet strength", "One-at-a-time dispensing", "Hygienic touch-free use"],
+    usage: ["Office", "Institution", "Hospital", "Restaurant"],
+    sku: "PT-MF-150",
+    tag: "Essential"
+  },
+  {
+    id: 16,
+    name: "Prestige Tender Premium Toilet Rolls",
+    category: "Toilet Rolls",
+    image: "https://i.pinimg.com/originals/85/85/72/858572340125442e67d7acfc1376fd49.jpg",
+    ply: "3 Ply",
+    sheets: "Standard Rolls",
+    size: "Standard",
+    material: "Virgin Pulp",
+    softness: "Super Soft",
+    packaging: "Pack of 10 Rolls",
+    features: ["Super Soft, Hygienic & Absorbent", "Premium Pack"],
+    usage: ["Home", "Hotel", "Lounge"],
+    sku: "PT-TEND-TR-10P",
+    tag: "Premium"
+  },
+  {
+    id: 17,
+    name: "Prestige Tender Premium Toilet Rolls",
+    category: "Toilet Rolls",
+    image: "https://i.pinimg.com/originals/62/cb/10/62cb102fe368df29d6480fd7a9825d7a.jpg",
+    ply: "3 Ply",
+    sheets: "Standard Rolls",
+    size: "Standard",
+    material: "Natural Wood Pulp",
+    softness: "Super Soft",
+    packaging: "Pack of 4 Rolls",
+    features: ["Comfortable and soft", "Pure White", "Natural Wood Pulp"],
+    usage: ["Home", "Hotel"],
+    sku: "PT-TEND-TR-4P",
+    tag: null
+  },
+  {
+    id: 18,
+    name: "Prestige Tender Premium Toilet Rolls",
+    category: "Toilet Rolls",
+    image: "https://i.pinimg.com/originals/99/c8/40/99c8403a0af7841374e759c7d713039a.jpg",
+    ply: "3 Ply",
+    sheets: "Standard Rolls",
+    size: "Standard",
+    material: "Virgin Pulp",
+    softness: "Skin-Friendly Softness",
+    packaging: "Pack of 6 Rolls",
+    features: ["3-PLY Purity", "Skin Friendly Tissue Paper"],
+    usage: ["Home", "Kids Bathroom"],
+    sku: "PT-TEND-TR-6P",
+    tag: "Popular"
+  },
+  {
+    id: 19,
+    name: "Prestige Economy Toilet Rolls (Green)",
+    category: "Toilet Rolls",
+    image: "https://i.pinimg.com/originals/5a/df/d1/5adfd143b4c535641d9531f7f131869d.jpg",
+    ply: "2 Ply",
+    sheets: "Standard Rolls",
+    size: "Standard",
+    material: "Virgin Pulp",
+    softness: "High",
+    packaging: "Pack of 12 Rolls",
+    features: ["Super Soft, Hygienic & Absorbent", "Family Economy Pack"],
+    usage: ["Home", "Office", "Restaurant"],
+    sku: "PT-ECO-TR-12P-G",
+    tag: "Value"
+  },
+  {
+    id: 20,
+    name: "Prestige Economy Toilet Rolls (Orange)",
+    category: "Toilet Rolls",
+    image: "https://i.pinimg.com/originals/f8/7c/0c/f87c0c4b612b39fb1a4beec28e5711b1.jpg",
+    ply: "2 Ply",
+    sheets: "Standard Rolls",
+    size: "Standard",
+    material: "Virgin Pulp",
+    softness: "High",
+    packaging: "Pack of 6 Rolls",
+    features: ["The Perfect Perforated Toilet Tissues", "Super Soft & Absorbent"],
+    usage: ["Home", "Office"],
+    sku: "PT-ECO-TR-6P-O",
+    tag: "Value"
+  },
+  {
+    id: 21,
+    name: "Prestige Elegant Economy Toilet Rolls",
+    category: "Toilet Rolls",
+    image: "https://i.pinimg.com/originals/f8/7c/0c/f87c0c4b612b39fb1a4beec28e5711b1.jpg",
+    ply: "Standard",
+    sheets: "Standard Rolls",
+    size: "Standard",
+    material: "Virgin Pulp",
+    softness: "Medium",
+    packaging: "Pack of 10 Rolls",
+    features: ["Elegant Design", "Economy Pack"],
+    usage: ["Home", "Institution", "Office"],
+    sku: "PT-ELG-TR-10P",
+    tag: null
+  }
+];
+
+const categories = ["All", "Toilet Rolls", "Kitchen Rolls", "Facial Tissues", "Paper Napkins", "M-Fold / C-Fold"];
+
+// --- COMPONENTS ---
+
+const Header = () => (
+  <header className="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 shadow-sm border-b border-stone-100">
+    <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div className="flex items-center gap-3">
+        <img 
+          src="logo.jfif" 
+          alt="Prestige Tissues Logo" 
+          className="w-11 h-11 object-contain mix-blend-multiply"
+          style={{ filter: 'brightness(0.6) sepia(1) hue-rotate(115deg) saturate(2)' }}
+        />
+        <h1 className="text-2xl font-serif text-[#1A3636] font-bold tracking-tight">Prestige Tissues</h1>
+      </div>
+      <nav className="hidden md:flex gap-8 text-sm font-medium text-stone-600">
+        <a href="#home" className="hover:text-[#1A3636] transition-colors">Home</a>
+        <a href="#about" className="hover:text-[#1A3636] transition-colors">Our Story</a>
+        <a href="#products" className="hover:text-[#1A3636] transition-colors">Catalogue</a>
+        <a href="#contact" className="hover:text-[#1A3636] transition-colors">Contact</a>
+      </nav>
+    </div>
+  </header>
+);
+
+const CoverPage = () => (
+  <section id="home" className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-[#FDFBF7]">
+    {/* Organic Background Blobs */}
+    <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-sky-100 rounded-[40%_60%_70%_30%/40%_50%_60%_50%] opacity-60 translate-x-1/3 -translate-y-1/4 animate-[spin_60s_linear_infinite]"></div>
+    <div className="absolute bottom-0 left-0 w-[800px] h-[800px] bg-[#e8decb] rounded-[60%_40%_30%_70%/60%_30%_70%_40%] opacity-50 -translate-x-1/4 translate-y-1/4"></div>
+    <div className="absolute top-1/2 left-1/4 w-[300px] h-[300px] bg-stone-200 rounded-[50%_50%_60%_40%/40%_60%_50%_50%] opacity-40 mix-blend-multiply"></div>
+
+    <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+      <div className="space-y-6">
+        <div className="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-sm text-sm font-medium text-[#1A3636] mb-4">
+          <Leaf className="w-4 h-4 text-green-600" />
+          Soft on You, Gentle on Nature.
+        </div>
+        <h2 className="text-6xl md:text-7xl font-serif text-[#1A3636] leading-tight">
+          Prestige <br />Tissues
+        </h2>
+        <p className="text-xl text-stone-600 italic font-serif">
+          Premium Quality Napkins, Facial Tissues, Toilet Rolls, Kitchen Rolls & M-Fold — Designed for Modern Hygiene.
+        </p>
+        <p className="text-stone-500 max-w-lg leading-relaxed">
+          At Prestige Tissues, we believe that everyday essentials should offer more than just functionality — they should reflect quality, care, and responsibility.
+        </p>
+        <div className="pt-4 flex gap-4">
+          <a href="#products" className="px-8 py-3 bg-[#1A3636] text-white rounded-full font-medium hover:bg-stone-800 transition-colors shadow-lg">
+            View Catalogue
+          </a>
+          <a href="#about" className="px-8 py-3 bg-white text-[#1A3636] border border-stone-200 rounded-full font-medium hover:bg-stone-50 transition-colors shadow-sm">
+            Our Story
+          </a>
+        </div>
+      </div>
+      
+      <div className="relative h-[500px] lg:h-[700px] w-full hidden md:block">
+        <img 
+          src="https://images.unsplash.com/photo-1584305574635-4316cb6f7b11?auto=format&fit=crop&q=80&w=800" 
+          alt="Premium Tissue Rolls" 
+          className="absolute top-10 right-0 w-3/4 h-auto object-cover rounded-[30%_70%_70%_30%/30%_30%_70%_70%] shadow-2xl border-4 border-white"
+        />
+        <img 
+          src="https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&q=80&w=800" 
+          alt="Facial Tissues" 
+          className="absolute bottom-20 left-0 w-2/3 h-auto object-cover rounded-[70%_30%_30%_70%/70%_70%_30%_30%] shadow-2xl border-4 border-white"
+        />
+      </div>
+    </div>
+  </section>
+);
+
+const AboutSection = () => (
+  <section id="about" className="py-24 bg-white relative">
+    <div className="max-w-7xl mx-auto px-6">
+      <div className="text-center max-w-3xl mx-auto mb-16">
+        <h2 className="text-4xl font-serif text-[#1A3636] mb-6">About Us</h2>
+        <p className="text-stone-600 leading-relaxed text-lg">
+          We specialize in providing premium hygiene paper products thoughtfully crafted to meet modern hygiene standards while ensuring comfort for homes, offices, hotels, restaurants, and institutions.
+        </p>
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-16 items-center">
+        {/* Brand Story */}
+        <div className="space-y-6">
+          <div className="p-8 bg-[#FDFBF7] rounded-3xl border border-[#e8decb]/50">
+            <h3 className="text-2xl font-serif text-[#1A3636] mb-4">Our Journey</h3>
+            <p className="text-stone-600 leading-relaxed mb-4">
+              Prestige Tissues, today a well-known brand, started its journey back in 1994 when Mr. Rajesh Kumar, after gaining hands-on experience in the tissue industry, thought to start off his own venture. He targeted retail spaces & niche markets, focusing particularly on Paper Napkins, Face Tissues, Kitchen Towels, Toilet Rolls, and Hand Towels.
+            </p>
+            <p className="text-stone-600 leading-relaxed">
+              We have a clear STP (Segmentation, Targeting, Positioning) approach, catering to a varied range of products—from kitchen towels for homemakers to Hand Towels for corporates.
+            </p>
+          </div>
+          
+          <div className="flex gap-4 p-6 bg-sky-50 rounded-2xl">
+            <Recycle className="w-8 h-8 text-sky-700 flex-shrink-0" />
+            <div>
+              <h4 className="font-medium text-sky-900 mb-1">Committed to Sustainability</h4>
+              <p className="text-sm text-sky-800 leading-relaxed">
+                Our tissues are made using recycled material, wood, and bamboo sourced from responsibly managed regenerative forests, in compliance with applicable environmental standards.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Founder Focus */}
+        <div className="relative">
+          <div className="absolute inset-0 bg-[#e8decb] rounded-[40%_60%_60%_40%/50%_40%_60%_50%] transform -translate-x-4 translate-y-4"></div>
+          <div className="relative bg-white p-8 rounded-3xl shadow-xl border border-stone-100">
+            <div className="flex items-center gap-6 mb-6">
+              <div className="w-24 h-24 rounded-full overflow-hidden bg-stone-200 border-4 border-white shadow-md flex-shrink-0">
+                <img 
+                  src="Director-Image-New-768x973-1-237x300.jpeg" 
+                  alt="Mr. Rajesh Kumar" 
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div>
+                <h3 className="text-2xl font-serif text-[#1A3636]">Mr. Rajesh Kumar</h3>
+                <p className="text-stone-500 font-medium">Founder & Driving Force</p>
+              </div>
+            </div>
+            <p className="text-stone-600 leading-relaxed italic border-l-4 border-stone-300 pl-4">
+              "Combining decades of expertise in the tissue paper industry with a strong commitment to hygiene, quality, and innovation — ensuring the brand consistently delivers excellence, reliability, and premium standards while staying aligned with evolving customer needs."
+            </p>
+            <div className="mt-6 pt-6 border-t border-stone-100 text-sm text-stone-500">
+              We wish to surpass our own standards in term of quality management and supply chain management in the tissue industry.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+const ProductCard = ({ product }) => (
+  <div className="group bg-white rounded-2xl overflow-hidden border border-stone-100 hover:border-sky-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full relative">
+    
+    {/* Tags */}
+    <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
+      {product.tag && (
+        <span className={`px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full shadow-sm text-white ${
+          product.tag === 'Best Seller' ? 'bg-[#1A3636]' : 'bg-amber-600'
+        }`}>
+          {product.tag}
+        </span>
+      )}
+    </div>
+
+    {/* Image Container */}
+    <div className="relative h-64 bg-stone-100 overflow-hidden">
+      <img 
+        src={product.image} 
+        alt={product.name}
+        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 mix-blend-multiply"
+      />
+    </div>
+
+    {/* Content */}
+    <div className="p-6 flex flex-col flex-grow">
+      <div className="flex justify-between items-start mb-2 gap-4">
+        <div>
+          <p className="text-xs font-medium text-sky-600 uppercase tracking-wider mb-1">{product.category}</p>
+          <h3 className="text-lg font-serif text-[#1A3636] font-bold leading-tight">{product.name}</h3>
+        </div>
+        <div className="text-right flex-shrink-0">
+          <p className="text-sm text-stone-500">SKU</p>
+          <p className="text-xs font-mono font-semibold text-stone-700">{product.sku}</p>
+        </div>
+      </div>
+
+      {product.description && (
+        <p className="mt-2 mb-1 text-sm text-stone-600 leading-relaxed">
+          {product.description}
+        </p>
+      )}
+
+      {/* Specifications Grid */}
+      <div className="grid grid-cols-2 gap-y-3 gap-x-4 my-4 py-4 border-t border-stone-100">
+        <div className="flex items-center gap-2 text-sm text-stone-600">
+          <Layers className="w-4 h-4 text-stone-400" />
+          <span>{product.ply}</span>
+        </div>
+        <div className="flex items-center gap-2 text-sm text-stone-600">
+          <Feather className="w-4 h-4 text-stone-400" />
+          <span>{product.softness} Soft</span>
+        </div>
+        <div className="flex items-center gap-2 text-sm text-stone-600">
+          <Ruler className="w-4 h-4 text-stone-400" />
+          <span>{product.size}</span>
+        </div>
+        <div className="flex items-center gap-2 text-sm text-stone-600">
+          <Box className="w-4 h-4 text-stone-400" />
+          <span className="truncate" title={product.packaging || product.sheets}>{product.packaging || product.sheets}</span>
+        </div>
+      </div>
+
+      {/* Features List */}
+      <div className="flex-grow">
+        <ul className="space-y-2">
+          {product.features.map((feature, idx) => (
+            <li key={idx} className="flex items-start gap-2 text-sm text-stone-600">
+              <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
+              <span>{feature}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Usage Footer */}
+      <div className="mt-6 pt-4 border-t border-stone-100 flex flex-wrap gap-2">
+        {product.usage.map((use, idx) => (
+          <span key={idx} className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#FDFBF7] border border-stone-200 rounded-md text-xs font-medium text-stone-600">
+            {use === 'Home' && <Building2 className="w-3 h-3" />}
+            {use === 'Office' && <Building2 className="w-3 h-3" />}
+            {use === 'Hotel' && <Building2 className="w-3 h-3" />}
+            {use === 'Restaurant' && <Droplets className="w-3 h-3" />}
+            {use}
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+);
+
+const CatalogueSection = () => {
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  const filteredProducts = activeCategory === "All" 
+    ? productsData 
+    : productsData.filter(p => p.category === activeCategory);
+
+  return (
+    <section id="products" className="py-24 bg-[#FDFBF7] relative min-h-screen">
+      <div className="max-w-[1400px] mx-auto px-6">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl font-serif text-[#1A3636] mb-4">Our Product Collection</h2>
+          <p className="text-stone-600">Premium quality for every need and environment.</p>
+        </div>
+
+        {/* Category Filters */}
+        <div className="flex flex-wrap justify-center gap-3 mb-12">
+          {categories.map((category) => (
+            <button
+              key={category}
+              onClick={() => setActiveCategory(category)}
+              className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                activeCategory === category
+                  ? 'bg-[#1A3636] text-white shadow-md'
+                  : 'bg-white text-stone-600 border border-stone-200 hover:bg-stone-50 hover:border-stone-300'
+              }`}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+
+        {/* Product Grid */}
+        {filteredProducts.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            {filteredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-20">
+            <p className="text-stone-500 text-lg">More products coming soon to this category.</p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};
+
+const Footer = () => (
+  <footer id="contact" className="bg-[#1A3636] text-stone-300 py-16 border-t-8 border-[#e8decb]">
+    <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+      {/* Brand */}
+      <div className="space-y-6">
+        <div className="flex items-center gap-3">
+          <div className="bg-white p-1 rounded-sm">
+            <img 
+              src="logo.jfif" 
+              alt="Prestige Tissues Logo" 
+              className="w-9 h-9 object-contain"
+              style={{ filter: 'brightness(0.6) sepia(1) hue-rotate(115deg) saturate(2)' }}
+            />
+          </div>
+          <h2 className="text-2xl font-serif text-white tracking-tight">Prestige Tissues</h2>
+        </div>
+        <p className="text-sm leading-relaxed max-w-sm">
+          Building trust through consistent quality and practices. Soft on You, Gentle on Nature.
+        </p>
+        <div className="flex flex-col gap-3 pt-2">
+          <a href="https://www.facebook.com/prestigetissues" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
+            <Facebook className="w-5 h-5" />
+            <span className="text-sm">@prestigetissues</span>
+          </a>
+          <a href="https://www.instagram.com/prestigetissue" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
+            <Instagram className="w-5 h-5" />
+            <span className="text-sm">@prestigetissue</span>
+          </a>
+        </div>
+      </div>
+
+      {/* Quick Links */}
+      <div>
+        <h3 className="text-white font-serif text-lg mb-6">Quick Links</h3>
+        <ul className="space-y-3 text-sm">
+          <li><a href="#home" className="hover:text-white transition-colors">Home</a></li>
+          <li><a href="#about" className="hover:text-white transition-colors">Our Story</a></li>
+          <li><a href="#products" className="hover:text-white transition-colors">Full Catalogue</a></li>
+          <li><a href="#" className="hover:text-white transition-colors">Sustainability Policy</a></li>
+        </ul>
+      </div>
+
+      {/* Contact */}
+      <div>
+        <h3 className="text-white font-serif text-lg mb-6">Contact Us</h3>
+        <ul className="space-y-4 text-sm">
+          <li className="flex items-center gap-3">
+            <Phone className="w-4 h-4 text-[#e8decb]" />
+            <span>9811304086</span>
+          </li>
+          <li className="flex items-center gap-3">
+            <Mail className="w-4 h-4 text-[#e8decb]" />
+            <a href="mailto:prestigetissues@yahoo.co.in" className="hover:text-white transition-colors">
+              prestigetissues@yahoo.co.in
+            </a>
+          </li>
+          <li className="flex items-center gap-3">
+            <Globe className="w-4 h-4 text-[#e8decb]" />
+            <a href="http://prestigetisues.com" className="hover:text-white transition-colors">
+              prestigetisues.com
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+    <div className="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-stone-700/50 text-sm text-center flex flex-col md:flex-row justify-between items-center gap-4">
+      <p>&copy; {new Date().getFullYear()} Prestige Tissues. All rights reserved.</p>
+      <p className="flex items-center gap-1">
+        Made with <Leaf className="w-3 h-3 text-green-500" /> for a greener tomorrow.
+      </p>
+    </div>
+  </footer>
+);
+
+export default function App() {
+  return (
+    <div className="font-sans text-stone-800 selection:bg-sky-200 selection:text-[#1A3636] smooth-scroll">
+      <style dangerouslySetInnerHTML={{__html: `
+        html { scroll-behavior: smooth; }
+        .smooth-scroll { overflow-x: hidden; }
+      `}} />
+      <Header />
+      <main>
+        <CoverPage />
+        <AboutSection />
+        <CatalogueSection />
+      </main>
+      <Footer />
+    </div>
+  );
+}
